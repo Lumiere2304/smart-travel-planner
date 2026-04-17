@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Smart Travel Planner",
+    "_postman_id": "7ecdb5f1-17ef-4d14-bb52-fs-travel-planner",
+    "description": "Postman collection for the Travel Planner student project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "tripId", "value": "1" },
+    { "key": "destinationId", "value": "1" },
+    { "key": "expenseId", "value": "1" },
+    { "key": "noteId", "value": "1" },
+    { "key": "activityId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/login/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Trips",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/trips/"
+      }
+    },
+    {
+      "name": "Create Trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": "{{baseUrl}}/trips/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Turkey Vacation\",\n  \"description\": \"7-day summer trip\",\n  \"start_date\": \"2026-06-01\",\n  \"end_date\": \"2026-06-07\",\n  \"budget\": 500000\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Trip Detail",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/trips/{{tripId}}/"
+      }
+    },
+    {
+      "name": "Add Destination",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": "{{baseUrl}}/trips/{{tripId}}/destinations/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trip\": {{tripId}},\n  \"city\": \"Istanbul\",\n  \"country\": \"Turkey\",\n  \"arrival_date\": \"2026-06-01\",\n  \"departure_date\": \"2026-06-04\",\n  \"notes\": \"Visit Bosphorus\n}"
+        }
+      }
+    }
+  ]
+}
